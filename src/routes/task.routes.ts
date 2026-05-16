@@ -1,6 +1,5 @@
 import { Router, Request, Response } from "express";
 import tasks, { Task } from "../lib/tasks";
-import { generateId } from "../utils/helpers";
 
 export const router = Router();
 
@@ -22,7 +21,7 @@ router.post("/", (req: Request, res: Response) => {
   }
 
   const newTask: Task = {
-    id: generateId(0),
+    id: crypto.randomUUID(),
     title,
     body,
     createdAt: new Date(),
