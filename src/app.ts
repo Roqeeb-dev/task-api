@@ -1,5 +1,6 @@
 import express, { Application, Request, Response } from "express";
 import { router as taskRouter } from "./routes/task.routes";
+import errorHandler from "./middlewares/error.middleware";
 
 const app: Application = express();
 
@@ -12,5 +13,7 @@ app.get("/", (req: Request, res: Response) => {
     message: "Server running successfully",
   });
 });
+
+app.use(errorHandler);
 
 export default app;
