@@ -7,8 +7,14 @@ export const getAllTasks = (
   next: NextFunction,
 ) => {
   try {
-    const tasks = taskService.getAllTasks();
-    return res.json({ message: "Tasks returned", tasks });
+    const { completed, priority, page, limit } = req.query;
+    const tasks = taskService.getAllTasks({
+      completed: completed as string,
+      priority: priority as string,
+      page: parseInt(page as string) || 1,
+      limit: parseInt(limit as string) || 10,
+    });
+    return res.json({ success: true, tasks });
   } catch (error) {
     next(error);
   }

@@ -1,13 +1,33 @@
 import tasks, { Task } from "../lib/tasks";
 
-export function getAllTasks() {
-  return tasks;
+interface TaskFilters {
+  completed?: string;
+  priority?: string;
+  page: number;
+  limit: number;
+}
+
+export function getAllTasks({ completed, priority, page, limit }: TaskFilters) {
+  let filtered = [...tasks];
+
+  if (completed !== undefined) {
+    filtered = filtered.filter((t) => t.status === "completed");
+  }
+
+  if (priority !== undefined) {
+    filtered = filtered.filter((t) => t.priority === priority);
+  }
+
+  const startIndex = (page - 1) * limit;
+  return filtered.slice(startIndex, startIndex + limit);
 }
 
 export function createTask(title: string, body: string) {
   const newTask: Task = {
     id: crypto.randomUUID(),
     title,
+    priority: "low",
+    status: "pending",
     body,
     createdAt: new Date(),
   };
